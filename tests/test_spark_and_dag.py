@@ -49,5 +49,5 @@ def test_airflow_dag_imports_without_errors():
 
     bag = DagBag(dag_folder=str(ROOT / "airflow" / "dags"))
     assert bag.import_errors == {}
-    dag = bag.get_dag("logistics_shipment_daily")
+    dag = bag.dags.get("logistics_shipment_daily")
     assert dag is not None and len(dag.tasks) >= 6
