@@ -57,17 +57,51 @@ All numbers below come from running this code on the DirectRunner (`results/`). 
 | Duplicates removed | 1,500 — exactly the number injected |
 | Curated unique shipments | 98,040 |
 | Great Expectations suite | 17/17 passed |
-| Unit + integration tests | 38 passed (+1 Airflow test that runs in CI) |
+| Unit + integration tests | 37 passed locally (+ Spark test needing Java 17, + Airflow DAG test in CI) |
 | On-time delivery rate | 87.6% (Carrier A 92.6% → Carrier D 82.5%) |
 | Average transit time | 2.78 days |
 | Top delay reason | Weather (4,098 shipments) |
 
+## Results on Google Cloud (deployed run, November 2026)
+
+The same code was deployed to a GCP project and produced identical numbers to the local run.
+
+| Component | Result |
+|---|---|
+| Terraform | 72 resources provisioned: buckets with lifecycle rules, BigQuery datasets/tables, Pub/Sub, least-privilege service accounts, Artifact Registry, alert policies |
+| Dataflow batch | 101,500 raw rows → **98,040 curated + 1,960 dead-letter**, matching the local run exactly |
+| BigQuery | Idempotent MERGE (re-run affected **0 rows**), star schema (1 fact + 5 dimensions), 5 KPI views, materialized view |
+| Materialized view | Carrier KPI query scanned **19 KB** instead of the full table |
+| Pub/Sub + streaming Dataflow | 2,100 events published → **2,070 loaded in real time**; malformed events routed to the dead-letter table |
+| Dataproc Serverless (PySpark) | Route performance and monthly carrier scorecard written back to BigQuery |
+| Cloud Monitoring | Alerts on Dataflow job failure, Pub/Sub backlog > 5 min, and Airflow task failure |
+
+### Screenshots
+
+**Dataflow batch job**
+![Dataflow batch job graph](docs/images/dataflow_batch_graph.png)
+
+**Cloud results reconcile with the local run (98,040 curated / 1,960 rejected)**
+![BigQuery reconciliation](docs/images/bigquery_reconciliation.png)
+
+**Carrier on-time rate from the materialized view**
+![Carrier KPIs](docs/images/bigquery_carrier_kpis.png)
+
+**Real-time tracking events loaded by the streaming pipeline**
+![Streaming events](docs/images/streaming_events.png)
+
+**Dataproc Serverless (PySpark): 10 worst-performing routes**
+![Spark route performance](docs/images/spark_route_performance.png)
+
+**Cloud Monitoring alert policies**
+![Monitoring alerts](docs/images/monitoring_alerts.png)
+
 ## Quick start (local, free, ~5 minutes)
 
-Windows PowerShell, Python 3.11:
+Windows PowerShell, Python 3.11 or 3.12:
 
 ```powershell
-git clone https://github.com/YOUR-USERNAME/GCP-Logistics-Shipment-Analytics-Pipeline.git
+git clone https://github.com/yusmitha/GCP-Logistics-Shipment-Analytics-Pipeline.git
 cd GCP-Logistics-Shipment-Analytics-Pipeline
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
