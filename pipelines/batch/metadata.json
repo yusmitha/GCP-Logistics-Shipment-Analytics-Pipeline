@@ -1,0 +1,12 @@
+{
+  "name": "Shipments batch pipeline",
+  "description": "Cleanses, validates and de-duplicates raw shipment CSVs from GCS and loads them to BigQuery staging, with a dead-letter table for rejected rows.",
+  "parameters": [
+    {"name": "input", "label": "Input CSV path", "helpText": "gs:// path or glob of raw shipment CSV files", "regexes": ["^gs:\\/\\/.+$"]},
+    {"name": "output_mode", "label": "Output mode", "helpText": "bigquery or local", "isOptional": true},
+    {"name": "bq_project", "label": "BigQuery project", "helpText": "Project that holds the logistics_* datasets"},
+    {"name": "staging_dataset", "label": "Staging dataset", "helpText": "Default logistics_staging", "isOptional": true},
+    {"name": "staging_table", "label": "Staging table", "helpText": "Default shipments_stg", "isOptional": true},
+    {"name": "quality_dataset", "label": "Quality dataset", "helpText": "Default logistics_quality", "isOptional": true}
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  {"name": "event_id", "type": "STRING", "mode": "REQUIRED"},
+  {"name": "shipment_id", "type": "STRING", "mode": "REQUIRED"},
+  {"name": "event_type", "type": "STRING", "mode": "REQUIRED"},
+  {"name": "event_timestamp", "type": "TIMESTAMP", "mode": "REQUIRED", "description": "Partition column (DAY)"},
+  {"name": "facility_city", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "carrier", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "latitude", "type": "FLOAT", "mode": "NULLABLE"},
+  {"name": "longitude", "type": "FLOAT", "mode": "NULLABLE"},
+  {"name": "exception_code", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "processing_timestamp", "type": "TIMESTAMP", "mode": "REQUIRED"}
+]

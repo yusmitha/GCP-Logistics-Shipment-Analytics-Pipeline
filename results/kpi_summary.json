@@ -1,0 +1,39 @@
+{
+  "shipments": 98040,
+  "delivered": 93146,
+  "on_time_rate": 0.8758,
+  "delayed_shipments": 13520,
+  "exceptions": 1947,
+  "avg_transit_days": 2.78,
+  "revenue_usd": 4907372.13,
+  "date_range": [
+    "2025-01-01",
+    "2026-10-31"
+  ],
+  "on_time_rate_by_carrier": {
+    "Carrier A": 0.9261,
+    "Carrier B": 0.8911,
+    "Carrier C": 0.8608,
+    "Carrier D": 0.8247
+  },
+  "on_time_rate_by_service": {
+    "Express": 0.8795,
+    "Freight": 0.8502,
+    "Ground": 0.8775,
+    "Overnight": 0.8771
+  },
+  "on_time_rate_by_region": {
+    "Midwest": 0.8644,
+    "Northeast": 0.8673,
+    "Southeast": 0.8841,
+    "Southwest": 0.8824,
+    "West": 0.8804
+  },
+  "top_delay_reasons": {
+    "Weather": 4098,
+    "Mechanical": 2407,
+    "Address Issue": 2366,
+    "Sorting Error": 2348,
+    "Capacity": 2301
+  }
+}

@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Generated data (regenerate with scripts/generate_shipments.py)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+results/spark/
+
+# Secrets & credentials — never commit
+.env
+*.json.key
+*-key.json
+service-account*.json
+credentials*.json
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/terraform.tfvars
+terraform/.terraform.lock.hcl
+crash.log
+
+# Airflow (local)
+airflow/logs/
+airflow/airflow.db
+airflow/airflow.cfg
+
+# Power BI
+*.pbix.bak
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

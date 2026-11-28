@@ -1,0 +1,242 @@
+{
+  "custom_checks": [
+    {
+      "name": "unique_shipment_id",
+      "passed": true,
+      "observed": "0",
+      "expected": "0 duplicate shipment_id",
+      "severity": "error"
+    },
+    {
+      "name": "not_null_shipment_id",
+      "passed": true,
+      "observed": "0",
+      "expected": "0 nulls",
+      "severity": "error"
+    },
+    {
+      "name": "not_null_customer_id",
+      "passed": true,
+      "observed": "0",
+      "expected": "0 nulls",
+      "severity": "error"
+    },
+    {
+      "name": "not_null_shipment_date",
+      "passed": true,
+      "observed": "0",
+      "expected": "0 nulls",
+      "severity": "error"
+    },
+    {
+      "name": "not_null_carrier",
+      "passed": true,
+      "observed": "0",
+      "expected": "0 nulls",
+      "severity": "error"
+    },
+    {
+      "name": "not_null_region",
+      "passed": true,
+      "observed": "0",
+      "expected": "0 nulls",
+      "severity": "error"
+    },
+    {
+      "name": "not_null_shipping_cost",
+      "passed": true,
+      "observed": "0",
+      "expected": "0 nulls",
+      "severity": "error"
+    },
+    {
+      "name": "accepted_values_status",
+      "passed": true,
+      "observed": "0",
+      "expected": "0 unknown statuses",
+      "severity": "error"
+    },
+    {
+      "name": "date_order",
+      "passed": true,
+      "observed": "0",
+      "expected": "expected/actual >= shipment_date",
+      "severity": "error"
+    },
+    {
+      "name": "delivered_has_actual_date",
+      "passed": true,
+      "observed": "0",
+      "expected": "0",
+      "severity": "error"
+    },
+    {
+      "name": "delay_rate_within_bounds",
+      "passed": true,
+      "observed": "0.1242",
+      "expected": "<= 0.3",
+      "severity": "warn"
+    },
+    {
+      "name": "row_accounting",
+      "passed": true,
+      "observed": "raw=101500 curated=98040 rejected=1960 dupes_removed=1500",
+      "expected": "raw = curated + rejected + duplicates_removed",
+      "severity": "error"
+    },
+    {
+      "name": "rejected_matches_injected_defects",
+      "passed": true,
+      "observed": "1960",
+      "expected": "== 1960 injected fatal defects",
+      "severity": "error"
+    },
+    {
+      "name": "curated_matches_expected_unique",
+      "passed": true,
+      "observed": "98040",
+      "expected": "== 98040 expected valid unique shipments",
+      "severity": "error"
+    },
+    {
+      "name": "duplicates_removed_matches_injected",
+      "passed": true,
+      "observed": "1500",
+      "expected": "== 1500 injected duplicates",
+      "severity": "error"
+    }
+  ],
+  "great_expectations": {
+    "success": true,
+    "results": [
+      {
+        "expectation": "expect_column_values_to_be_unique",
+        "column": "shipment_id",
+        "success": true,
+        "unexpected_count": 0,
+        "observed_value": null
+      },
+      {
+        "expectation": "expect_column_values_to_match_regex",
+        "column": "shipment_id",
+        "success": true,
+        "unexpected_count": 0,
+        "observed_value": null
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "customer_id",
+        "success": true,
+        "unexpected_count": 0,
+        "observed_value": null
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "origin_city",
+        "success": true,
+        "unexpected_count": 0,
+        "observed_value": null
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "destination_city",
+        "success": true,
+        "unexpected_count": 0,
+        "observed_value": null
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "shipment_date",
+        "success": true,
+        "unexpected_count": 0,
+        "observed_value": null
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "carrier",
+        "success": true,
+        "unexpected_count": 0,
+        "observed_value": null
+      },
+      {
+        "expectation": "expect_column_values_to_be_in_set",
+        "column": "carrier",
+        "success": true,
+        "unexpected_count": 0,
+        "observed_value": null
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "region",
+        "success": true,
+        "unexpected_count": 0,
+        "observed_value": null
+      },
+      {
+        "expectation": "expect_column_values_to_be_in_set",
+        "column": "region",
+        "success": true,
+        "unexpected_count": 0,
+        "observed_value": null
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "shipping_cost",
+        "success": true,
+        "unexpected_count": 0,
+        "observed_value": null
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "shipping_cost",
+        "success": true,
+        "unexpected_count": 0,
+        "observed_value": null
+      },
+      {
+        "expectation": "expect_column_values_to_be_in_set",
+        "column": "shipment_status",
+        "success": true,
+        "unexpected_count": 0,
+        "observed_value": null
+      },
+      {
+        "expectation": "expect_column_values_to_be_in_set",
+        "column": "service_type",
+        "success": true,
+        "unexpected_count": 0,
+        "observed_value": null
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "package_weight_kg",
+        "success": true,
+        "unexpected_count": 0,
+        "observed_value": null
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "transit_days",
+        "success": true,
+        "unexpected_count": 0,
+        "observed_value": null
+      },
+      {
+        "expectation": "expect_column_mean_to_be_between",
+        "column": "on_time_numeric",
+        "success": true,
+        "unexpected_count": null,
+        "observed_value": 0.8757541923432032
+      }
+    ]
+  },
+  "rejection_reasons_by_field": {
+    "expected_delivery_date": 1171,
+    "package_weight_kg": 452,
+    "shipment_status": 387,
+    "region": 99,
+    "destination_city": 96,
+    "carrier": 89,
+    "customer_id": 67
+  }
+}

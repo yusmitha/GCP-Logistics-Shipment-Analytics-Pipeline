@@ -1,0 +1,6 @@
+[
+  {"name": "pipeline", "type": "STRING", "mode": "REQUIRED", "description": "batch_shipments | streaming_events"},
+  {"name": "raw_record", "type": "STRING", "mode": "REQUIRED"},
+  {"name": "errors", "type": "STRING", "mode": "REPEATED"},
+  {"name": "rejected_at", "type": "TIMESTAMP", "mode": "REQUIRED"}
+]
