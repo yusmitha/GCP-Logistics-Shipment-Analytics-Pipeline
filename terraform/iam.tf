@@ -19,8 +19,8 @@ resource "google_project_iam_member" "pipeline_project_roles" {
     "roles/bigquery.jobUser",
     "roles/bigquery.readSessionUser", # Spark BigQuery connector (Storage Read API)
     "roles/artifactregistry.reader",  # Flex Template launcher pulls the image
-    "roles/monitoring.metricWriter",
-    "roles/logging.logWriter",
+   "roles/logging.logWriter",
+    "roles/pubsub.editor",
   ])
   project = var.project_id
   role    = each.value

@@ -81,7 +81,7 @@ resource "google_monitoring_alert_policy" "airflow_task_failed" {
   conditions {
     display_name = "PIPELINE_TASK_FAILED log entries"
     condition_threshold {
-      filter          = "metric.type = \"logging.googleapis.com/user/${google_logging_metric.pipeline_task_failed.name}\""
+      filter          = "resource.type = one_of(\"global\", \"cloud_composer_environment\") AND metric.type = \"logging.googleapis.com/user/${google_logging_metric.pipeline_task_failed.name}\""
       comparison      = "COMPARISON_GT"
       threshold_value = 0
       duration        = "0s"
@@ -93,7 +93,7 @@ resource "google_monitoring_alert_policy" "airflow_task_failed" {
   }
 }
 
-# Budget alert (alerts only — GCP budgets do not cap spend).
+# Budget alert (alerts only - GCP budgets do not cap spend).
 resource "google_billing_budget" "monthly" {
   count           = var.billing_account_id == "" ? 0 : 1
   billing_account = var.billing_account_id
